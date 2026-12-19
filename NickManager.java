@@ -1,6 +1,9 @@
 package de.nickplugin;
 
 import net.kyori.adventure.text.Component;
+import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfoRemove;
+
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -231,7 +234,7 @@ public final class NickManager {
      * Das ausgehende PlayerInfoUpdate wird vom {@link NickPacketListener} auf den Nick umgeschrieben,
      * dadurch springt der Nametag ueber dem Kopf sofort um.
      */
-    public void refresh(Player target) {
+       public void refresh(Player target) {
         if (!Bukkit.isPrimaryThread()) {
             Bukkit.getScheduler().runTask(plugin, () -> refresh(target));
             return;
@@ -241,11 +244,14 @@ public final class NickManager {
         }
 
         List<Player> hiddenFrom = new ArrayList<>();
+        WrapperPlayServerPlayerInfoRemove removePacket = new WrapperPlayServerPlayerInfoRemove(target.getUniqueId());
+
         for (Player observer : Bukkit.getOnlinePlayers()) {
             if (observer.getUniqueId().equals(target.getUniqueId()) || !observer.canSee(target)) {
-                continue; // z. B. durch ein Vanish-Plugin versteckt: nicht anfassen
+                continue;
             }
             observer.hidePlayer(plugin, target);
+            PacketEvents.getAPI().getPlayerManager().sendPacket(observer, removePacket);
             hiddenFrom.add(observer);
         }
         if (hiddenFrom.isEmpty()) {
@@ -263,7 +269,7 @@ public final class NickManager {
                     observer.showPlayer(plugin, target);
                 }
             }
-        }, plugin.refreshDelayTicks());
+        }, Math.max(2L, plugin.refreshDelayTicks()));
     }
 
     /** Fuer Respawn / Weltwechsel: Profil erneut an alle senden. */
