@@ -1,7 +1,6 @@
 package de.nickplugin;
 
 import com.github.retrooper.packetevents.PacketEvents;
-import io.github.retrooper.packetevents.factory.spigot.SpigotPacketEventsBuilder;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
@@ -30,19 +29,8 @@ public final class NickPlugin extends JavaPlugin {
     private NickManager nickManager;
 
     @Override
-    public void onLoad() {
-        PacketEvents.setAPI(SpigotPacketEventsBuilder.build(this));
-        PacketEvents.getAPI().getSettings()
-                .reEncodeByDefault(false)
-                .checkForUpdates(false)
-                .bStats(false);
-        PacketEvents.getAPI().load();
-    }
-
-    @Override
     public void onEnable() {
         saveDefaultConfig();
-        PacketEvents.getAPI().init();
 
         usedNames = new UsedNameRegistry(this);
         usedNames.load();
@@ -80,9 +68,6 @@ public final class NickPlugin extends JavaPlugin {
         if (usedNames != null) {
             usedNames.saveIfDirty();
         }
-        if (PacketEvents.getAPI() != null) {
-            PacketEvents.getAPI().terminate();
-        }
     }
 
     private <T extends CommandExecutor & TabCompleter> void registerCommand(String name, T handler) {
@@ -111,10 +96,6 @@ public final class NickPlugin extends JavaPlugin {
         return Math.max(1L, getConfig().getLong("refresh-delay-ticks", 2L));
     }
 
-    /**
-     * Liest eine Nachricht aus der config.yml (messages.&lt;key&gt;) und ersetzt Platzhalter.
-     * Platzhalter werden als Schluessel/Wert-Paare uebergeben, z. B. msg("nick-set-self", "nick", "Foo").
-     */
     public Component msg(String key, String... placeholders) {
         String raw = getConfig().getString("messages." + key, "<prefix><red>Fehlende Nachricht: " + key + "</red>");
         String prefix = getConfig().getString("messages.prefix", "");
