@@ -20,12 +20,12 @@
     <repositories>
         <repository>
             <id>papermc</id>
-            <url>https://papermc.io/repository/maven-public/
+            <url>https://repo.papermc.io/repository/maven-public/
 </url>
         </repository>
         <repository>
             <id>codemc-releases</id>
-            <url>https://codemc.io/repository/maven-releases/
+            <url>https://repo.codemc.io/repository/maven-releases/
 </url>
         </repository>
     </repositories>
