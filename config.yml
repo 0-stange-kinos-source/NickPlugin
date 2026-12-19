@@ -1,0 +1,41 @@
+# ============================================================
+#  NickPlugin - Konfiguration
+#  Nachrichten verwenden das MiniMessage-Format (<red>, <aqua>, ...).
+#  Platzhalter: <prefix>, <player>, <nick>, <name>, <count>, <state>
+# ============================================================
+
+# Nicknames in plugins/NickPlugin/nicks.yml speichern und beim Join wieder setzen.
+# false = Nick wird beim Verlassen des Servers automatisch entfernt.
+persist-nicks: true
+
+# true  = genickte Spieler erscheinen mit Standard-Skin (Steve/Alex), der echte Skin verraet sie nicht.
+# false = der echte Skin bleibt sichtbar, nur der Name aendert sich.
+hide-real-skin: true
+
+# So viele Ticks bleibt der Spieler beim Live-Refresh fuer Beobachter kurz versteckt
+# (hidePlayer -> showPlayer), damit der Nametag sofort umspringt. 20 Ticks = 1 Sekunde.
+refresh-delay-ticks: 2
+
+messages:
+  prefix: "<dark_gray>[<aqua>Nick</aqua>]</dark_gray> "
+  no-permission: "<prefix><red>Dafür hast du keine Berechtigung.</red>"
+  console-needs-player: "<prefix><red>Die Konsole muss einen Spieler angeben.</red>"
+  player-not-found: "<prefix><red>Spieler <white><player></white> wurde nicht gefunden.</red>"
+  usage: "<prefix><yellow>Verwendung:</yellow><newline><gray>/nick [name]</gray> <dark_gray>-</dark_gray> eigener Nick<newline><gray>/nick [spieler] [name]</gray> <dark_gray>-</dark_gray> Nick für einen Spieler<newline><gray>/nick random [spieler]</gray> <dark_gray>-</dark_gray> Zufallsname<newline><gray>/nick reset [spieler]</gray> <dark_gray>-</dark_gray> zurücksetzen<newline><gray>/nick list</gray> <dark_gray>-</dark_gray> aktive Nicks"
+  usage-unnick: "<prefix><yellow>Verwendung:</yellow> <gray>/unnick [spieler]</gray>"
+  invalid-name: "<prefix><red>Ungültiger Name <white><name></white>. Erlaubt sind 3-16 Zeichen: a-z, A-Z, 0-9 und _.</red>"
+  name-blacklisted: "<prefix><red>Der Name <white><name></white> wurde schon einmal auf diesem Server benutzt und ist gesperrt.</red>"
+  name-in-use: "<prefix><red>Der Name <white><name></white> wird gerade von einem anderen genickten Spieler benutzt.</red>"
+  own-name: "<prefix><red>Das ist bereits dein echter Name. Zum Zurücksetzen nutze <white>/unnick</white>.</red>"
+  nick-set-self: "<prefix><green>Du heißt jetzt <white><nick></white>.</green>"
+  nick-set-other: "<prefix><green><white><player></white> heißt jetzt <white><nick></white>.</green>"
+  nick-set-target: "<prefix><green>Dein Nickname wurde auf <white><nick></white> gesetzt.</green>"
+  reset-self: "<prefix><green>Du heißt wieder wie du heißt.</green>"
+  reset-other: "<prefix><green>Der Nick von <white><player></white> wurde zurückgesetzt.</green>"
+  reset-target: "<prefix><green>Dein Nickname wurde zurückgesetzt.</green>"
+  reset-offline: "<prefix><green>Der gespeicherte Nick von <white><player></white> wurde entfernt.</green>"
+  not-nicked: "<prefix><red><white><player></white> hat keinen Nickname.</red>"
+  list-header: "<prefix><yellow>Aktive Nicknames (<count>):</yellow>"
+  list-entry: "<gray>- <white><player></white> <dark_gray>→</dark_gray> <aqua><nick></aqua> <dark_gray>(<state>)</dark_gray></gray>"
+  list-empty: "<prefix><gray>Aktuell ist niemand genickt.</gray>"
+  join-reminder: "<prefix><gray>Du bist aktuell genickt als <white><nick></white>. Mit <white>/unnick</white> setzt du dich zurück.</gray>"
