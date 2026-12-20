@@ -98,4 +98,14 @@ public final class PlayerListener implements Listener {
         if (nick == null) {
             return message;
         }
-        return
+        return message.replaceText(TextReplacementConfig.builder()
+                .matchLiteral(player.getName())
+                .replacement(nick)
+                .build());
+    }
+
+    private void scheduleRefresh(Player player) {
+        // Wait briefly until the respawn / world change has been fully processed
+        Bukkit.getScheduler().runTaskLater(plugin, () -> manager.refreshIfNicked(player), 3L);
+    }
+}
