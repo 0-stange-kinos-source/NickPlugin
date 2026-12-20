@@ -1,0 +1,45 @@
+# ============================================================
+#  NickPlugin - configuration
+#  Messages use the MiniMessage format (<red>, <aqua>, ...).
+#  Placeholders: <prefix>, <player>, <nick>, <name>, <count>, <state>
+# ============================================================
+
+# Store nicknames in plugins/NickPlugin/nicks.yml and re-apply them on join.
+# false = the nick is removed automatically when the player leaves.
+persist-nicks: true
+
+# true  = nicked players get the default skin (Steve/Alex), so their real skin does not give them away.
+# false = the real skin stays visible, only the name changes.
+hide-real-skin: true
+
+# For this many ticks the player is briefly hidden from observers during a live refresh
+# (hidePlayer -> showPlayer) so that the name tag updates immediately. 20 ticks = 1 second.
+refresh-delay-ticks: 4
+
+# Prints extra information to the console (which packets are rewritten, who is refreshed).
+# Turn this on when the name tag does not change and send the console output when asking for help.
+debug: false
+
+messages:
+  prefix: "<dark_gray>[<aqua>Nick</aqua>]</dark_gray> "
+  no-permission: "<prefix><red>You do not have permission to do that.</red>"
+  console-needs-player: "<prefix><red>The console has to specify a player.</red>"
+  player-not-found: "<prefix><red>Player <white><player></white> was not found.</red>"
+  usage: "<prefix><yellow>Usage:</yellow><newline><gray>/nick [name]</gray> <dark_gray>-</dark_gray> your own nick<newline><gray>/nick [player] [name]</gray> <dark_gray>-</dark_gray> nick for a player<newline><gray>/nick random [player]</gray> <dark_gray>-</dark_gray> random name<newline><gray>/nick reset [player]</gray> <dark_gray>-</dark_gray> reset<newline><gray>/nick list</gray> <dark_gray>-</dark_gray> active nicks"
+  usage-unnick: "<prefix><yellow>Usage:</yellow> <gray>/unnick [player]</gray>"
+  invalid-name: "<prefix><red>Invalid name <white><name></white>. Allowed: 3-16 characters, only a-z, A-Z, 0-9 and _.</red>"
+  name-blacklisted: "<prefix><red>The name <white><name></white> has already been used on this server and is blocked.</red>"
+  name-in-use: "<prefix><red>The name <white><name></white> is currently used by another nicked player.</red>"
+  own-name: "<prefix><red>That is already your real name. Use <white>/unnick</white> to reset.</red>"
+  nick-set-self: "<prefix><green>You are now called <white><nick></white>.</green>"
+  nick-set-other: "<prefix><green><white><player></white> is now called <white><nick></white>.</green>"
+  nick-set-target: "<prefix><green>Your nickname was set to <white><nick></white>.</green>"
+  reset-self: "<prefix><green>Your real name is back.</green>"
+  reset-other: "<prefix><green>The nick of <white><player></white> was reset.</green>"
+  reset-target: "<prefix><green>Your nickname was reset.</green>"
+  reset-offline: "<prefix><green>The stored nick of <white><player></white> was removed.</green>"
+  not-nicked: "<prefix><red><white><player></white> has no nickname.</red>"
+  list-header: "<prefix><yellow>Active nicknames (<count>):</yellow>"
+  list-entry: "<gray>- <white><player></white> <dark_gray>→</dark_gray> <aqua><nick></aqua> <dark_gray>(<state>)</dark_gray></gray>"
+  list-empty: "<prefix><gray>Nobody is nicked right now.</gray>"
+  join-reminder: "<prefix><gray>You are currently nicked as <white><nick></white>. Use <white>/unnick</white> to reset.</gray>"

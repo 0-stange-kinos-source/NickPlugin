@@ -1,0 +1,44 @@
+name: NickPlugin
+version: '${project.version}'
+main: de.nickplugin.NickPlugin
+api-version: '1.20'
+description: Nicknames via packet manipulation (PacketEvents) - name tag, tab list and chat
+authors: [NickPlugin]
+
+# Requires the PacketEvents plugin on the server
+depend:
+  - packetevents
+
+commands:
+  nick:
+    description: Set or remove a nickname
+    usage: /nick [player] [name] | /nick random [player] | /nick reset [player] | /nick list
+  unnick:
+    description: Remove the nickname of a player
+    usage: /unnick [player]
+
+permissions:
+  nick.use:
+    description: Set and reset your own nickname
+    default: op
+  nick.other:
+    description: Set and reset nicknames of other players
+    default: op
+  nick.random:
+    description: Assign a random nickname (/nick random)
+    default: op
+  nick.list:
+    description: List active nicknames (/nick list)
+    default: op
+  nick.bypass.blacklist:
+    description: Choose names that have already been used on this server
+    default: false
+  nick.*:
+    description: All nick permissions
+    default: op
+    children:
+      nick.use: true
+      nick.other: true
+      nick.random: true
+      nick.list: true
+      nick.bypass.blacklist: true
